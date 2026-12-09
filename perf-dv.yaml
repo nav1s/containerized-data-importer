@@ -1,0 +1,24 @@
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: perf-dv
+  annotations:
+    cdi.kubevirt.io/storage.pod.retainAfterCompletion: "true"
+    cdi.kubevirt.io/storage.bind.immediate.requested: "true"
+
+spec:
+  source:
+    registry:
+      url: "docker://quay.io/containerdisks/centos-stream@sha256:7bc5e69e8dbe787253946e20358aa03473cae2c91501c8d6f057aeb37a76dfd6"
+      pullMethod: node
+  storage:
+    storageClassName: local
+    volumeMode: Filesystem
+    resources:
+      requests:
+        storage: 12Gi
+
+# datavolume.cdi.kubevirt.io "perf-dv-centos-node" deleted from default namespace
+# datavolume.cdi.kubevirt.io/perf-dv-centos-node created
+# run : 90.940733686 s
+
